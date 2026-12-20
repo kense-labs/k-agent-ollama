@@ -1,7 +1,7 @@
 namespace agent_ollama;
 
 import std;
-import .internal.core;
+import .internal.agent_ollama_core;
 
 struct LocalRunResult {
     ok:          bool = false,
@@ -18,7 +18,7 @@ fn ollama_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn run_local(model: const u8[:], prompt_tokens: i64, num_predict: i64, num_ctx: i64, budget_left: i64) -> LocalRunResult {
-    if !core::valid_model_name(model) {
+    if !agent_ollama_core::valid_model_name(model) {
         return LocalRunResult { ok: false, rc: 1, .. };
     }
     if prompt_tokens < 1 || num_predict < 1 || num_ctx < 1 {
