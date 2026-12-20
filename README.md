@@ -1,6 +1,6 @@
 # k-agent-ollama
 
-K1765 · 本地服务适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1765 · 本地服务适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 本地 Ollama 模型执行适配器，校验模型标签、上下文窗口 num_ctx 与预算硬限并返回生成令牌数。
 
@@ -11,7 +11,7 @@ K1765 · 本地服务适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import agent_ollama;`：
 
 ```sh
-k add kense-labs/k-agent-ollama --version "^0.1.0"
+k add kense-labs/k-agent-ollama --version "^0.1.1"
 k lock
 k audit
 ```
