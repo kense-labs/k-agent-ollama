@@ -1,0 +1,8 @@
+{
+  "scope": "本地 Ollama 模型执行适配器，校验模型标签、上下文窗口 num_ctx 与预算硬限并返回生成令牌数。",
+  "domain": "模型名非空、上下文上限与令牌预算组合共 24 组状态。",
+  "mutant": [
+    "    if total > num_ctx || total > budget_left {",
+    "    if total >= num_ctx || total > budget_left {"
+  ]
+}
