@@ -10,14 +10,14 @@ struct LocalRunResult {
     ctx_used:    i64  = 0,
 }
 
-fn ollama_diagnostic(rc: i64) -> const u8[:] {
+inline fn ollama_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid local model tag"; }
     if rc == 2 { return "invalid prompt/predict/num_ctx parameters"; }
     return "context window or token budget exceeded";
 }
 
-fn run_local(model: const u8[:], prompt_tokens: i64, num_predict: i64, num_ctx: i64, budget_left: i64) -> LocalRunResult {
+inline fn run_local(model: const u8[:], prompt_tokens: i64, num_predict: i64, num_ctx: i64, budget_left: i64) -> LocalRunResult {
     if !agent_ollama_core::valid_model_name(model) {
         return LocalRunResult { ok: false, rc: 1, .. };
     }
